@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMERA - Посібник Ендосфера</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        body { color: #334155; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; color: #0f172a; }
+        section { scroll-margin-top: 5rem; }
+        .nav-link.active { background-color: #e0f2fe; color: #0369a1; font-weight: 600; border-right: 4px solid #0284c7; }
+    </style>
+</head>
+<body class="bg-gray-50 flex flex-col md:flex-row min-h-screen">
+
+    <div class="md:hidden fixed top-0 left-0 right-0 h-16 bg-white shadow-sm z-40 flex items-center justify-between px-4">
+        <div class="font-heading font-bold text-xl text-brand-700">LUMERA</div>
+        <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-600 focus:outline-none text-2xl">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 bg-white w-72 shadow-xl transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out z-50 flex flex-col h-screen">
+        <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+            <div>
+                <h2 class="font-heading font-bold text-2xl text-brand-700 tracking-tight">LUMERA</h2>
+                <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mt-1">Методичний посібник</p>
+            </div>
+            <button id="close-menu-btn" class="md:hidden text-gray-500 hover:text-gray-800">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li><a href="#intro" class="nav-link block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-600 transition-colors"><i class="fa-solid fa-house w-6"></i> Вступ</a></li>
+                <li><a href="#about" class="nav-link block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-600 transition-colors"><i class="fa-solid fa-circle-info w-6"></i> Що таке Ендосфера</a></li>
+                <li><a href="#manipula" class="nav-link block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-600 transition-colors"><i class="fa-solid fa-gear w-6"></i> Конструкція маніпули</a></li>
+                <li><a href="#effects" class="nav-link block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-600 transition-colors"><i class="fa-solid fa-sparkles w-6"></i> Вплив на тканини</a></li>
+                <li><a href="#cellulite" class="nav-link block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-600 transition-colors"><i class="fa-solid fa-layer-group w-6"></i> Анатомія целюліту</a></li>
+                <li><a href="#lymph" class="nav-link block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-600 transition-colors"><i class="fa-solid fa-droplet w-6"></i> Лімфатична система</a></li>
+                <li><a href="#protocol" class="nav-link block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-600 transition-colors"><i class="fa-solid fa-clipboard-list w-6"></i> Протокол процедури</a></li>
+                <li><a href="#difficult" class="nav-link block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-600 transition-colors"><i class="fa-solid fa-shield-heart w-6"></i> Складні тканини</a></li>
+                <li><a href="#mistakes" class="nav-link block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-600 transition-colors"><i class="fa-solid fa-triangle-exclamation w-6"></i> Типові помилки</a></li>
+                <li><a href="#comparison" class="nav-link block px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-600 transition-colors"><i class="fa-solid fa-scale-balanced w-6"></i> Порівняння апаратів</a></li>
+            </ul>
+        </nav>
+        
+        <div class="p-6 border-t border-gray-100 bg-gray-50">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-600">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-semibold text-gray-800">Для спеціалістів</p>
+                    <p class="text-xs text-gray-500">Версія 1.0</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div id="mobile-overlay" class="fixed inset-0 bg-gray-800 bg-opacity-50 z-40 hidden md:hidden"></div>
+
+    <main class="flex-1 md:ml-72 pt-16 md:pt-0">
+        <div class="max-w-5xl mx-auto">
+            
+            <section id="intro" class="relative bg-white pt-20 pb-24 px-8 md:px-16 border-b border-gray-200">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-50 rounded-bl-full -z-10 opacity-70"></div>
+                <div class="max-w-3xl">
+                    <span class="inline-block py-1 px-3 rounded-full bg-brand-100 text-brand-700 text-sm font-semibold mb-6">Офіційний посібник</span>
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                        Професійна робота на апараті <span class="text-brand-600">Ендосфера</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 leading-relaxed mb-8">
+                        Детальний методичний посібник для майстрів естетичної косметології. Вивчіть фізіологію, протоколи та секрети ефективної роботи без шкоди для здоров'я клієнта.
+                    </p>
+                    <a href="#about" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-6 py-3 rounded-lg font-medium transition-colors shadow-md hover:shadow-lg">
+                        Почати навчання <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                </div>
+            </section>
+
+            <section id="about" class="py-20 px-8 md:px-16">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6 text-gray-900">Що таке Ендосфера?</h2>
+                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                            Ендосфера — це передова технологія <strong>компресійної мікровібрації</strong>, що базується на природному механічному впливі на тканини. Методика забезпечує комплексний результат завдяки поєднанню:
+                        </p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check-circle text-brand-500 mt-1 text-xl"></i>
+                                <span class="text-gray-700">Спрямованого механічного впливу.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check-circle text-brand-500 mt-1 text-xl"></i>
+                                <span class="text-gray-700">Мікрокомпресії та ритмічної вібрації.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check-circle text-brand-500 mt-1 text-xl"></i>
+                                <span class="text-gray-700">Активної стимуляції м'язово-судинної помпи.</span>
+                            </li>
+                        </ul>
+                        <div class="bg-brand-50 border border-brand-100 p-5 rounded-xl text-brand-900">
+                            <i class="fa-solid fa-bolt text-brand-500 mr-2"></i>
+                            Апарат працює у трьох швидкісних режимах: <strong>500, 700 та 900 обертів на хвилину</strong>, забезпечуючи стабільну частоту і глибину.
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="h.jpg" alt="Апарат Ендосфера" class="rounded-2xl shadow-xl w-full object-cover h-[500px]">
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center gap-4">
+                            <div class="bg-green-100 text-green-600 p-3 rounded-full">
+                                <i class="fa-solid fa-leaf text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium">Технологія</p>
+                                <p class="font-bold text-gray-900">100% Неінвазивна</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="manipula" class="py-20 px-8 md:px-16 bg-white border-y border-gray-100">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">Конструкція Маніпули</h2>
+                    <p class="text-lg text-gray-600">Маніпула має циліндричну форму та складається з обертових силіконових сфер, розташованих за принципом "бджолиних сот".</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 md:order-1">
+                        <img src="j.jpg" alt="Маніпула" class="rounded-2xl shadow-xl w-full object-cover h-[500px]">
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <p class="text-gray-600 mb-6 text-lg">Під час обертання сфери створюють хвилю <strong>стискання, відтискання та ритмічної компресії</strong>.</p>
+                        <h3 class="text-xl font-bold text-brand-700 mb-4">Синергічний ефект:</h3>
+                        <div class="grid grid-cols-1 gap-4 mb-8">
+                            <div class="bg-gray-50 p-4 rounded-lg flex items-center gap-4 border border-gray-100">
+                                <div class="bg-white p-2 rounded-md shadow-sm text-brand-600"><i class="fa-solid fa-compress text-xl"></i></div>
+                                <span class="font-medium text-gray-800">Глибокий тиск та Ритм</span>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg flex items-center gap-4 border border-gray-100">
+                                <div class="bg-white p-2 rounded-md shadow-sm text-brand-600"><i class="fa-solid fa-wave-square text-xl"></i></div>
+                                <span class="font-medium text-gray-800">Мікровібрація тканин</span>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg flex items-center gap-4 border border-gray-100">
+                                <div class="bg-white p-2 rounded-md shadow-sm text-brand-600"><i class="fa-solid fa-water text-xl"></i></div>
+                                <span class="font-medium text-gray-800">Хвильова компресія</span>
+                            </div>
+                        </div>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-lg">
+                            <h4 class="font-bold text-red-800 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-exclamation"></i> Головне правило
+                            </h4>
+                            <p class="text-red-700 text-sm">Метод працює <strong>без порушення цілісності тканин</strong>. Він не травмує, не розриває і не сепарує тканини, що кардинально відрізняє його від вакуумних методик.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="effects" class="py-20 px-8 md:px-16 bg-gray-50">
+                <h2 class="text-3xl font-bold mb-12 text-center text-gray-900">Вплив на Тканини</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-600 mb-6 text-3xl">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Мікроциркуляція</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Відновлення живлення клітин через активацію капілярів. Усунення гіпоксії тканин, посилення артеріального притоку та виведення накопичених метаболітів.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-6 text-3xl">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Лімфовідтік</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Усунення надлишку міжклітинної рідини. Ритмічна компресія стимулює лімфатичні колектори, зменшуючи набряковий синдром.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 mb-6 text-3xl">
+                            <i class="fa-solid fa-dumbbell"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">М'язи та Фасції</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Зняття гіпертонусу та відновлення нормотонусу. Активація м'язової помпи покращує венозний відтік.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cellulite" class="py-20 px-8 md:px-16 bg-white border-y border-gray-100">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold mb-4 text-center text-gray-900">Механізм Формування Целюліту</h2>
+                    <p class="text-center text-gray-600 mb-16 text-lg">Целюліт не з'являється раптово — це послідовний процес трансформації тканин в умовах застою.</p>
+                    <div class="relative border-l-4 border-brand-200 ml-6 md:ml-12 space-y-12">
+                        <div class="relative pl-8">
+                            <div class="absolute -left-3.5 top-1 w-6 h-6 rounded-full bg-brand-500 border-4 border-white shadow"></div>
+                            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                                <span class="text-brand-600 font-bold tracking-wider text-sm uppercase mb-1 block">Етап 1</span>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Застій (Порушення мікроциркуляції)</h3>
+                                <p class="text-gray-600">Дефіцит кисню (гіпоксія) та накопичення метаболітів. Тканини недоотримують живлення.</p>
+                            </div>
+                        </div>
+                        <div class="relative pl-8">
+                            <div class="absolute -left-3.5 top-1 w-6 h-6 rounded-full bg-blue-400 border-4 border-white shadow"></div>
+                            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                                <span class="text-blue-500 font-bold tracking-wider text-sm uppercase mb-1 block">Етап 2</span>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Набряк (Пастозність)</h3>
+                                <p class="text-gray-600">Затримка міжклітинної рідини через порушення лімфодренажу. Тканина стає пастозною, збільшується в об'ємі.</p>
+                            </div>
+                        </div>
+                        <div class="relative pl-8">
+                            <div class="absolute -left-3.5 top-1 w-6 h-6 rounded-full bg-orange-400 border-4 border-white shadow"></div>
+                            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                                <span class="text-orange-500 font-bold tracking-wider text-sm uppercase mb-1 block">Етап 3</span>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Гіпертрофія (Збільшення клітин)</h3>
+                                <p class="text-gray-600">Збільшення адипоцитів (жирових клітин) у розмірах через порушення клітинного метаболізму.</p>
+                            </div>
+                        </div>
+                        <div class="relative pl-8">
+                            <div class="absolute -left-3.5 top-1 w-6 h-6 rounded-full bg-red-500 border-4 border-white shadow"></div>
+                            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                                <span class="text-red-500 font-bold tracking-wider text-sm uppercase mb-1 block">Етап 4</span>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Фіброз ("Апельсинова кірка")</h3>
+                                <p class="text-gray-600">Ущільнення сполучних перегородок (септ). Формування жорсткого каркаса, поява болісності.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lymph" class="py-20 px-8 md:px-16 bg-gray-50">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6 text-gray-900">Лімфатична Система: Правила Роботи</h2>
+                        <p class="text-lg text-gray-600 mb-6">
+                            Лімфатична система відповідає за дренаж організму і <strong>не має власного насоса</strong>. Її рух повністю залежить від м'язових скорочень та зовнішньої компресії.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex gap-4">
+                                <div class="mt-1 bg-brand-100 text-brand-600 w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold">1</div>
+                                <div><h4 class="font-bold text-gray-900">Напрямок</h4><p class="text-gray-600 text-sm">Завжди працювати у напрямку фізіологічного відтоку.</p></div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="mt-1 bg-brand-100 text-brand-600 w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold">2</div>
+                                <div><h4 class="font-bold text-gray-900">Відкриття</h4><p class="text-gray-600 text-sm">Починати процедуру з підготовки (помпажу) центральних колекторів.</p></div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="mt-1 bg-brand-100 text-brand-600 w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold">3</div>
+                                <div><h4 class="font-bold text-gray-900">Системність</h4><p class="text-gray-600 text-sm">Не працювати хаотично.</p></div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="mt-1 bg-brand-100 text-brand-600 w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold">4</div>
+                                <div><h4 class="font-bold text-gray-900">Завершення</h4><p class="text-gray-600 text-sm">Завжди закінчувати фінальним легким дренажним проходом.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="https://www.ukrboard.com.ua/imgs/board/86/2998686-5.jpg" alt="Схема лімфодренажних ліній" class="rounded-2xl shadow-xl w-full object-contain bg-white h-[500px] p-2">
+                        <p class="text-center text-xs text-brand-600 font-semibold mt-3 uppercase tracking-wider">Анатомічна схема лімфотоку</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="protocol" class="py-20 px-8 md:px-16 bg-white border-y border-gray-100">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">Структура Процедури</h2>
+                    <div class="flex items-center gap-3 text-brand-600 font-semibold mb-2">
+                        <i class="fa-regular fa-clock text-xl"></i><span>Загальний час: 60-75 хвилин</span>
+                    </div>
+                    <p class="text-gray-600">Процедура виконується за чітким 4-етапним протоколом.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 relative">
+                        <div class="absolute top-0 right-0 w-12 h-12 bg-brand-100 rounded-bl-full flex items-center justify-center text-brand-600 font-bold">1</div>
+                        <h3 class="font-bold mt-4">Дренаж</h3><p class="text-gray-600 text-sm">Активація лімфатичних колекторів.</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 relative">
+                        <div class="absolute top-0 right-0 w-12 h-12 bg-brand-100 rounded-bl-full flex items-center justify-center text-brand-600 font-bold">2</div>
+                        <h3 class="font-bold mt-4">Основна робота</h3><p class="text-gray-600 text-sm">Робота по зонах: ноги, сідниці, живіт.</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 relative">
+                        <div class="absolute top-0 right-0 w-12 h-12 bg-brand-100 rounded-bl-full flex items-center justify-center text-brand-600 font-bold">3</div>
+                        <h3 class="font-bold mt-4">Фіброзні зони</h3><p class="text-gray-600 text-sm">Опрацювання щільних вузликів.</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 relative">
+                        <div class="absolute top-0 right-0 w-12 h-12 bg-brand-100 rounded-bl-full flex items-center justify-center text-brand-600 font-bold">4</div>
+                        <h3 class="font-bold mt-4">Завершення</h3><p class="text-gray-600 text-sm">Завершальний легкий дренаж.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ergonomics" class="py-20 px-8 md:px-16 bg-white border-b border-gray-100">
+                <div class="grid md:grid-cols-2 gap-12 items-center bg-brand-900 rounded-3xl overflow-hidden text-white">
+                    <div class="p-10">
+                        <h2 class="text-3xl font-bold mb-6 text-white">Ергономіка роботи майстра</h2>
+                        <p class="text-lg text-brand-100 leading-relaxed mb-6">
+                            Ефективність процедури залежить не лише від налаштувань апарату, а й від правильної техніки майстра. Фото демонструє положення маніпули та опрацювання тканин.
+                        </p>
+                        <div class="inline-flex items-center gap-3 bg-white/10 p-3 rounded-xl border border-white/10">
+                            <i class="fa-solid fa-hand-sparkles text-2xl text-brand-300"></i>
+                            <span class="text-sm">Для збереження суглобів майстра та комфорту клієнта</span>
+                        </div>
+                    </div>
+                    <div class="h-full min-h-[350px]">
+                        <img src="k.jpg" alt="Техніка роботи майстра" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </section>
+
+            <section id="difficult" class="py-20 px-8 md:px-16 bg-brand-50">
+                <h2 class="text-3xl font-bold mb-10 text-center text-gray-900">Робота зі Складними Тканинами</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-blue-400">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-water"></i></div>
+                            <h3 class="text-2xl font-bold text-gray-900">Виражений Набряк</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm"><strong class="text-gray-900">Стан:</strong> Тканина переповнена рідиною.</p>
+                            <p class="text-sm"><strong class="text-gray-900">Мета:</strong> Знизити внутрішній тиск тканин.</p>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <strong class="block text-blue-800 mb-2 text-sm">Стратегія:</strong>
+                                <ul class="list-disc pl-5 text-sm text-blue-900 space-y-1">
+                                    <li>Низька інтенсивність.</li><li>Повільний темп.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-orange-400">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="bg-orange-100 text-orange-600 w-12 h-12 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-cubes"></i></div>
+                            <h3 class="text-2xl font-bold text-gray-900">Виражений Фіброз</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm"><strong class="text-gray-900">Стан:</strong> Ущільнення сполучної тканини.</p>
+                            <p class="text-sm"><strong class="text-gray-900">Мета:</strong> Розм'якшити тканину.</p>
+                            <div class="bg-orange-50 p-4 rounded-lg">
+                                <strong class="block text-orange-800 mb-2 text-sm">Стратегія:</strong>
+                                <ul class="list-disc pl-5 text-sm text-orange-900 space-y-1">
+                                    <li>Чергування з дренажем.</li><li>Поступове підвищення інтенсивності.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="mistakes" class="py-20 px-8 md:px-16 bg-white border-y border-gray-100">
+                <div class="flex items-center gap-4 mb-10">
+                    <i class="fa-solid fa-triangle-exclamation text-3xl text-red-500"></i>
+                    <h2 class="text-3xl font-bold text-gray-900">Типові Помилки Майстра</h2>
+                </div>
+                <div class="space-y-6">
+                    <div class="flex gap-4 p-5 rounded-xl border border-red-100 bg-red-50/50">
+                        <div class="text-red-500 mt-1"><i class="fa-solid fa-circle-xmark text-xl"></i></div>
+                        <div><h4 class="font-bold text-gray-900 mb-1">Надмірна інтенсивність</h4><p class="text-gray-600 text-sm">Перші сеанси мають бути адаптаційними.</p></div>
+                    </div>
+                    <div class="flex gap-4 p-5 rounded-xl border border-red-100 bg-red-50/50">
+                        <div class="text-red-500 mt-1"><i class="fa-solid fa-circle-xmark text-xl"></i></div>
+                        <div><h4 class="font-bold text-gray-900 mb-1">Ігнорування набряку</h4><p class="text-gray-600 text-sm">Спочатку — якісний дренаж.</p></div>
+                    </div>
+                    <div class="flex gap-4 p-5 rounded-xl border border-red-100 bg-red-50/50">
+                        <div class="text-red-500 mt-1"><i class="fa-solid fa-circle-xmark text-xl"></i></div>
+                        <div><h4 class="font-bold text-gray-900 mb-1">Робота через біль</h4><p class="text-gray-600 text-sm">Біль викликає м'язовий спазм.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="comparison" class="py-20 px-8 md:px-16 bg-gray-50">
+                <h2 class="text-3xl font-bold mb-10 text-center text-gray-900">Порівняння: Вакуум vs Ендосфера</h2>
+                <div class="overflow-x-auto rounded-2xl shadow-sm border border-gray-200 bg-white">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="bg-brand-600 text-white">
+                                <th class="p-5 font-semibold">Критерій</th><th class="p-5 font-semibold">Вакуум (LPG)</th><th class="p-5 font-semibold">Ендосфера</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm hover:[&>tr]:bg-gray-50">
+                            <tr><td class="p-5 border-b border-gray-100">Принцип</td><td class="p-5 border-b border-gray-100">Втягування</td><td class="p-5 border-b border-gray-100 bg-brand-50/30">Компресія</td></tr>
+                            <tr><td class="p-5 border-b border-gray-100">Судини</td><td class="p-5 border-b border-gray-100">Ризик травмування</td><td class="p-5 border-b border-gray-100 bg-brand-50/30">Зміцнення</td></tr>
+                            <tr><td class="p-5 border-b border-gray-100">Травматичність</td><td class="p-5 border-b border-gray-100">Ризик гематом</td><td class="p-5 border-b border-gray-100 bg-brand-50/30">Безпечна</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="relative py-24 px-8 md:px-16 text-center text-white overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img src="l.jpg" alt="Background" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-brand-900/80 mix-blend-multiply"></div>
+                </div>
+                 <div class="relative z-10 max-w-3xl mx-auto">
+
+                    <i class="fa-solid fa-quote-left text-4xl text-brand-300 mb-6 opacity-50"></i>
+
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6 font-heading text-white">Професійне Мислення</h2>
+
+                    <p class="text-xl md:text-2xl font-light mb-8 leading-relaxed">
+
+                        Процедура — це не боротьба з тілом.<br> Це співпраця з фізіологією.
+
+                    </p>
+
+                    <div class="w-24 h-1 bg-brand-500 mx-auto mb-8 rounded-full"></div>
+
+                    <p class="text-lg text-brand-100">
+
+                        Сильний майстер — це не той, хто тисне найсильніше, а той, хто <strong>розуміє тканину</strong>, аналізує стан клієнта і підбирає індивідуальну стратегію відновлення.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Copyright -->
+
+            <footer class="bg-gray-900 text-gray-400 py-6 text-center text-sm">
+
+                <p>&copy; 2026 LUMERA. Всі права захищені. Внутрішній методичний посібник.</p>
+
+            </footer>
+
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- JavaScript for Interactions -->
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Mobile Menu Toggle
+
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+
+            const closeBtn = document.getElementById('close-menu-btn');
+
+            const sidebar = document.getElementById('sidebar');
+
+            const overlay = document.getElementById('mobile-overlay');
+
+            const navLinks = document.querySelectorAll('.nav-link');
+
+
+
+            function toggleMenu() {
+
+                sidebar.classList.toggle('-translate-x-full');
+
+                overlay.classList.toggle('hidden');
+
+                document.body.classList.toggle('overflow-hidden'); // Prevent scrolling when menu is open
+
+            }
+
+
+
+            mobileBtn.addEventListener('click', toggleMenu);
+
+            closeBtn.addEventListener('click', toggleMenu);
+
+            overlay.addEventListener('click', toggleMenu);
+
+
+
+            // Close menu when clicking a link (on mobile)
+
+            navLinks.forEach(link => {
+
+                link.addEventListener('click', () => {
+
+                    if (window.innerWidth < 768) { // md breakpoint in tailwind
+
+                        toggleMenu();
+
+                    }
+
+                });
+
+            });
+
+
+
+            // 2. Highlight Active Section in Sidebar on Scroll
+
+            const sections = document.querySelectorAll('section[id]');
+
+            
+
+            function highlightNavLink() {
+
+                let scrollY = window.scrollY;
+
+                
+
+                sections.forEach(current => {
+
+                    const sectionHeight = current.offsetHeight;
+
+                    // Adjusted offset for sticky header
+
+                    const sectionTop = current.offsetTop - 100; 
+
+                    const sectionId = current.getAttribute('id');
+
+                    const correspondingLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+
+                    
+
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+
+                        // Remove active class from all
+
+                        navLinks.forEach(link => link.classList.remove('active'));
+
+                        // Add to current
+
+                        if(correspondingLink) {
+
+                            correspondingLink.classList.add('active');
+
+                        }
+
+                    }
+
+                });
+
+            }
+
+
+
+            window.addEventListener('scroll', highlightNavLink);
+
+            // Call once on load to set initial state
+
+            highlightNavLink();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
